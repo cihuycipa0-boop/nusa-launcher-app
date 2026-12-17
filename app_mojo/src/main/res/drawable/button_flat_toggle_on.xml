@@ -1,10 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
-<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+<ripple xmlns:android="http://schemas.android.com/apk/res/android"
+    android:color="@color/glass_fill_pressed">
     <item>
-        <shape>
-            <solid android:color="?android:attr/colorControlActivated"/>
-            <size android:height="25dp"/>
+        <shape android:shape="rectangle">
+            <corners android:radius="12dp" />
+            <solid android:color="@color/glass_fill_pressed" />
+            <stroke android:width="1.5dp" android:color="#FFFFFF" />
         </shape>
     </item>
-    <item android:bottom="5dp" android:drawable="@drawable/button_flat"/>
-</layer-list>
+</ripple>
