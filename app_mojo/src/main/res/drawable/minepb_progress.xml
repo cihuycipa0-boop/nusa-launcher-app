@@ -1,14 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
-    <item>
-        <shape>
-            <solid android:color="@color/minebutton_secondary"/>
-        </shape>
-    </item>
-    <item android:id="@android:id/progress">
-        <clip android:clipOrientation="horizontal" android:gravity="left" android:drawable="@color/minebutton_color"/>
+    <item android:id="@android:id/background">
+        <shape android:shape="rectangle"><corners android:radius="2dp" /><solid android:color="#33FFFFFF" /></shape>
     </item>
     <item android:id="@android:id/secondaryProgress">
-        <clip android:clipOrientation="horizontal" android:gravity="left" android:drawable="@color/minebutton_color"/>
+        <clip><shape android:shape="rectangle"><corners android:radius="2dp" /><solid android:color="#66FFFFFF" /></shape></clip>
+    </item>
+    <item android:id="@android:id/progress">
+        <clip><shape android:shape="rectangle"><corners android:radius="2dp" /><solid android:color="#FFFFFF" /></shape></clip>
     </item>
 </layer-list>

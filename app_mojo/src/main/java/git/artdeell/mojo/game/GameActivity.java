@@ -131,6 +131,7 @@ public class GameActivity extends BaseActivity implements ControlButtonMenuListe
         }
 
         AsyncAssetManager.extractDefaultSettings(this, instance.getGameDirectory());
+        git.artdeell.mojo.nusa.NusaBoost.sync(instance.getGameDirectory());
         MCOptionUtils.load(instance.getGameDirectory().getAbsolutePath());
 
         Intent gameServiceIntent = new Intent(this, GameService.class);
@@ -141,6 +142,10 @@ public class GameActivity extends BaseActivity implements ControlButtonMenuListe
         Platform.initialize(this, launcherGLView);
 
         mGyroControl = new GyroControl(this);
+
+        git.artdeell.mojo.nusa.NusaBoost.applyWindowBoost(this);
+        if(git.artdeell.mojo.prefs.LauncherPreferences.PREF_NUSA_FPS_OVERLAY)
+            git.artdeell.mojo.nusa.NusaOverlay.attach(this);
 
         // Enabling this on TextureView results in a broken white result
         if(PREF_USE_ALTERNATE_SURFACE) getWindow().setBackgroundDrawable(null);
@@ -363,6 +368,7 @@ public class GameActivity extends BaseActivity implements ControlButtonMenuListe
     @Override
     protected void onDestroy() {
         super.onDestroy();
+        git.artdeell.mojo.nusa.NusaOverlay.detach();
         ContextExecutor.clearActivity();
     }
 

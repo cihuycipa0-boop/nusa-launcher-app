@@ -12,6 +12,7 @@ import android.view.View;
 import androidx.annotation.NonNull;
 
 import git.artdeell.mojo.Tools;
+import git.artdeell.mojo.nusa.FpsMeter;
 
 public class TextureViewSurfaceProvider implements SurfaceProvider {
     private TextureView mTextureView;
@@ -58,7 +59,7 @@ public class TextureViewSurfaceProvider implements SurfaceProvider {
 
         @Override
         public void onSurfaceTextureUpdated(@NonNull SurfaceTexture surfaceTexture) {
-
+            FpsMeter.onFrame();
         }
     }
 }
